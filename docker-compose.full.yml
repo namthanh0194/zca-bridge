@@ -28,7 +28,9 @@ services:
       retries: 10
 
   zca-bridge:
-    image: ghcr.io/diendh/zca-bridge:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
     restart: unless-stopped
     env_file: .env
     # Use the bundled bridge-db regardless of the .env default.
